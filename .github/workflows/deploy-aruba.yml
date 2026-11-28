@@ -19,10 +19,10 @@ jobs:
       - name: 1. Scarica il codice dal repository
         uses: actions/checkout@v4
 
-      - name: 2. Configura Node.js 20 con cache npm
+      - name: 2. Configura Node.js 22 con cache npm
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: 3. Installa le dipendenze
