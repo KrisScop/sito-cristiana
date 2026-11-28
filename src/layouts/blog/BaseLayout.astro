@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   categoria?: 'arteterapia' | 'artista' | 'generico' | string;
+  sezioneHeader?: 'Blog' | 'Calendario';
 }
 
 const { 
   title = "Blog di Arteterapia e Ricerca Artistica | Cristiana Scoppetta", 
   description = "Articoli, riflessioni sull'arteterapia, processi creativi, benessere emotivo e diario d'atelier di Cristiana Scoppetta.",
-  categoria
+  categoria,
+  sezioneHeader = 'Blog'
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
@@ -37,7 +39,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cristiana Scoppetta - Blog" />
+    <meta property="og:site_name" content={`Cristiana Scoppetta - ${sezioneHeader}`} />
     <meta property="og:locale" content="it_IT" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +49,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   
   <body class="flex flex-col min-h-screen text-stone-800 bg-stone-50 font-sans antialiased">
     
-    <Header />
+    <Header sezione={sezioneHeader} />
 
     <main class="grow">
       <slot />

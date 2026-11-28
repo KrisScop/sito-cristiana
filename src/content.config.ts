@@ -1,9 +1,9 @@
+// src/content.config.ts
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const blogCollection = defineCollection({
   loader: glob({ pattern: "**/*.mdoc", base: "./src/content/blog" }),
-  // Abilitiamo ({ image }) per l'ottimizzazione automatica delle copertine su Aruba
   schema: ({ image }) => z.object({
     titolo: z.string(),
     bozza: z.boolean().default(false).optional(),
@@ -14,6 +14,22 @@ const blogCollection = defineCollection({
   }),
 });
 
+const eventiCollection = defineCollection({
+  loader: glob({ pattern: "**/*.mdoc", base: "./src/content/eventi" }),
+  schema: ({ image }) => z.object({
+    titolo: z.string(),
+    bozza: z.boolean().default(false).optional(),
+    categoria: z.enum(['arteterapia', 'artista', 'generico']).default('arteterapia').optional(),
+    dataInizio: z.coerce.date().optional().nullable(),
+    dataFine: z.coerce.date().optional().nullable(),
+    orario: z.string().optional(),
+    luogo: z.string().optional(),
+    costo: z.string().optional(),
+    immagineCopertina: image().optional(),
+  }),
+});
+
 export const collections = {
   'blog': blogCollection,
+  'eventi': eventiCollection,
 };

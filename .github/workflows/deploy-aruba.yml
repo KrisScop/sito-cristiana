@@ -1,0 +1,50 @@
+name: Build e Deploy automatico su Aruba
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-aruba-produzione
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build Statica + Upload FTP Aruba
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Scarica il codice dal repository
+        uses: actions/checkout@v4
+
+      - name: 2. Configura Node.js 20 con cache npm
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 3. Installa le dipendenze
+        run: npm ci
+
+      - name: 4. Esegui la build statica per Aruba (E_ARUBA=si)
+        run: npm run build:aruba
+
+      - name: 5. Controllo di sicurezza pre-upload
+        run: |
+          if [ ! -f "dist/arteterapia/index.html" ]; then
+            echo "ERRORE: dist/arteterapia/index.html mancante! Upload annullato."
+            exit 1
+          fi
+
+      - name: 6. Sincronizza dist/ nella cartella /saa/ su Aruba
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: www.cristianascoppetta.it/saa/
+          dangerous-clean-slate: false

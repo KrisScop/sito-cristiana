@@ -1,22 +1,29 @@
 ---
-// src/components/blog/Header.astro (Sezione Blog Unificato)
+// src/components/blog/Header.astro (Condiviso tra Blog e Calendario Eventi)
+interface Props {
+  sezione?: 'Blog' | 'Calendario';
+}
+
+const { sezione = 'Blog' } = Astro.props;
+
 const base = import.meta.env.BASE_URL;
 const link = (path: string) => base === '/' ? path : `${base.replace(/\/$/, '')}${path.startsWith('/') ? '' : '/'}${path}`;
+const brandHref = sezione === 'Calendario' ? link('/eventi') : link('/blog');
 ---
 
 <header class="bg-white sticky top-0 z-50 border-b border-stone-200 shadow-xs">
   <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
     
-    <!-- Titolo / Brand che riporta alla Home del Blog -->
+    <!-- Titolo / Brand che riporta alla Home della sezione corrente (Blog o Calendario) -->
     <div class="flex items-baseline gap-2.5">
-      <a href={link('/blog')} class="text-2xl font-serif text-stone-800 font-bold hover:text-terracotta transition-colors">
+      <a href={brandHref} class="text-2xl font-serif text-stone-800 font-bold hover:text-terracotta transition-colors">
         Cristiana Scoppetta
       </a>
-      <span class="text-xs uppercase tracking-widest text-stone-400 font-medium">Blog</span>
+      <span class="text-xs uppercase tracking-widest text-stone-400 font-medium">{sezione}</span>
     </div>
 
-    <!-- Navigazione trasversale verso Arteterapia e Artista -->
-    <nav class="flex flex-wrap justify-center items-center gap-5 md:gap-8 text-xs md:text-sm uppercase tracking-wider font-medium text-stone-600">
+    <!-- Navigazione trasversale -->
+    <nav class="flex flex-wrap justify-center items-center gap-5 md:gap-7 text-xs md:text-sm uppercase tracking-wider font-medium text-stone-600">
       <a href={link('/arteterapia')} class="hover:text-teal-700 transition-colors">Arteterapia</a>
       
       <!-- Link Artista temporaneamente disattivato -->
@@ -24,6 +31,26 @@ const link = (path: string) => base === '/' ? path : `${base.replace(/\/$/, '')}
       <span class="text-stone-400 cursor-not-allowed select-none" aria-disabled="true" title="Sezione in arrivo">
         Artista <span class="text-[10px] lowercase font-normal tracking-normal">(in arrivo)</span>
       </span>
+
+      <a 
+        href={link('/eventi')} 
+        class:list={[
+          "transition-colors",
+          sezione === 'Calendario' ? "text-terracotta font-semibold" : "hover:text-terracotta"
+        ]}
+      >
+        Calendario
+      </a>
+
+      <a 
+        href={link('/blog')} 
+        class:list={[
+          "transition-colors",
+          sezione === 'Blog' ? "text-terracotta font-semibold" : "hover:text-terracotta"
+        ]}
+      >
+        Blog
+      </a>
     </nav>
     
   </div>

@@ -10,7 +10,7 @@ const mieIntegrazioni = [
   react(),
   markdoc(),
   sitemap({
-    filter: (page) => !page.includes('/sociologa') && !page.includes('/keystatic'),
+    filter: (page) => !page.includes('/keystatic') && !page.includes('/artista'),
   }), 
   // Keystatic si attiva SOLO se NON stiamo costruendo per Aruba
   ...(process.env.E_ARUBA !== 'si' ? [keystatic()] : [])

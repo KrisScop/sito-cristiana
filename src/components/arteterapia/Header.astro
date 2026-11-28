@@ -13,10 +13,11 @@ const link = (path: string) => base === '/' ? path : `${base.replace(/\/$/, '')}
     </a>
 
     <!-- Menu Desktop -->
-    <nav class="hidden md:flex gap-8 font-sans font-medium text-sm text-stone-600 uppercase tracking-wider items-center">
+    <nav class="hidden md:flex gap-6 lg:gap-8 font-sans font-medium text-sm text-stone-600 uppercase tracking-wider items-center">
       <a href={link('/arteterapia/chi-sono')} class="hover:text-teal-600 transition-colors">Chi Sono</a>
       <a href={link('/arteterapia/percorsi')} class="hover:text-teal-600 transition-colors">Cosa offro</a>
       <a href={link('/arteterapia/metodologie')} class="hover:text-teal-600 transition-colors">Metodologie</a>
+      <a href={link('/eventi')} class="hover:text-teal-600 transition-colors">Calendario</a>
       <a href={link('/blog')} class="hover:text-teal-600 transition-colors">Blog</a>
       <a href={link('/arteterapia/contatti')} class="hover:text-teal-600 transition-colors">Contattami</a>
     </nav>
@@ -42,6 +43,7 @@ const link = (path: string) => base === '/' ? path : `${base.replace(/\/$/, '')}
     <a href={link('/arteterapia/chi-sono')} class="block py-4 border-b border-stone-200 hover:text-cyan-600">Chi Sono</a>
     <a href={link('/arteterapia/percorsi')} class="block py-4 border-b border-stone-200 hover:text-cyan-600">Cosa offro</a>
     <a href={link('/arteterapia/metodologie')} class="block py-4 border-b border-stone-200 hover:text-cyan-600">Metodologie</a>
+    <a href={link('/eventi')} class="block py-4 border-b border-stone-200 hover:text-cyan-600">Calendario</a>
     <a href={link('/blog')} class="block py-4 border-b border-stone-200 hover:text-cyan-600">Blog</a>
     <a href={link('/arteterapia/contatti')} class="block py-4 hover:text-cyan-600">Contattami</a>
   </nav>

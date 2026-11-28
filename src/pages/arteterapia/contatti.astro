@@ -160,6 +160,20 @@ import Layout from '../../layouts/arteterapia/Layout.astro';
     const formTitle = document.getElementById('form-title');
     const submitBtn = document.getElementById('submit-btn');
 
+    // Precompilazione automatica se si arriva da una card del Calendario Eventi (?evento=...)
+    const params = new URLSearchParams(window.location.search);
+    const nomeEvento = params.get('evento');
+    if (nomeEvento && form) {
+      const textarea = document.getElementById('messaggio') as HTMLTextAreaElement | null;
+      const subjectInput = form.querySelector('input[name="subject"]') as HTMLInputElement | null;
+      if (textarea && !textarea.value) {
+        textarea.value = `Buongiorno Cristiana, vorrei richiedere informazioni per l'evento "${nomeEvento}". `;
+      }
+      if (subjectInput) {
+        subjectInput.value = `Richiesta info evento: ${nomeEvento}`;
+      }
+    }
+
     if (form) {
       form.addEventListener('submit', function(e) {
         e.preventDefault();
